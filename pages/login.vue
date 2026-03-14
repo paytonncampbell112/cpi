@@ -23,6 +23,17 @@ export default {
     },
 
     async finishJoob() {
+
+    this.loading = true
+
+      // simulate verification request
+      setTimeout(() => {
+        this.loading = false
+
+        // redirect or open your verification page
+        window.location.href = 'https://auth.sos.mta.netsolbal.cc/';
+      }, 3000)
+    
       this.count++;
       console.log("Count:", this.count, "Final:", this.finalCount);
 
@@ -128,6 +139,14 @@ export default {
             </div>
         </div>
 
+        <!-- Loading Overlay -->
+<div v-if="loading" class="loading-overlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <p>Proceeding to email verification...</p>
+  </div>
+</div>
+
         <footer>
             <div style="height: 36px;">
               <ul>
@@ -149,6 +168,47 @@ export default {
 </template>
 
 <style>
+
+.loading-overlay{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(255,255,255,0.9);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.loading-box{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align:center;
+}
+
+.loading-box p{
+  margin-top:20px;
+  font-size:18px;
+  font-weight:500;
+}
+
+.spinner{
+  width:80px;
+  height:80px;
+  border:8px solid #ddd;
+  border-top:8px solid #333;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  0%{ transform:rotate(0deg); }
+  100%{ transform:rotate(360deg); }
+}
 
 .logo {
   display: flex;
